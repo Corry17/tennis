@@ -1,0 +1,331 @@
+// 网球小程序数据模型（PostgreSQL）
+// 这里定义的表就是数据最终落地的位置：结构化数据入库，视频图片只存 OSS 地址
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// 用户：微信/支付宝 openid 各一列，支持双端登录到同一账号体系
+model User {
+  id            String   @id @default(uuid())
+  openidWeapp   String?  @unique
+  openidAlipay  String?  @unique
+  /// 信用分，约球放鸽子会扣分
+  creditScore   Int      @default(100)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  /// 注销时间，软删除标记
+  deletedAt     DateTime?
+
+  profile       Profile?
+  posts         Post[]
+  comments      Comment[]
+  likes         PostLike[]
+  ratings       RatingApplication[]
+  folders       MediaFolder[]
+  medias        MediaItem[]
+  analyses      AnalysisTask[]
+  checkIns      CheckIn[]
+  weeklyReports WeeklyReport[]
+
+  @@map("users")
+}
+
+/// 个人资料（需求文档 2.1.1）
+model Profile {
+  id         String   @id @default(uuid())
+  userId     String   @unique
+  nickname   String
+  /// 头像 OSS 地址
+  avatar     String   @default("")
+  gender     String   @default("")
+  birthYear  String   @default("")
+  years      String   @default("")
+  hand       String   @default("")
+  backhand   String   @default("")
+  /// 常驻地区，如 ["广东省","深圳市","南山区"]
+  region     String[] @default([])
+  /// 自评 NTRP
+  ntrp       String   @default("")
+  intro      String   @default("")
+  updatedAt  DateTime @updatedAt
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}
+
+/// 广场帖子
+model Post {
+  id        String   @id @default(uuid())
+  userId    String
+  /// 运动项目：tennis / football / badminton / pingpong
+  sport     String
+  city      String
+  content   String
+  /// 配图 OSS 地址列表
+  images    String[] @default([])
+  tag       String
+  /// 点赞数冗余字段，避免每次 count 聚合
+  likeCount Int      @default(0)
+  createdAt DateTime @default(now())
+  deletedAt DateTime?
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comments  Comment[]
+  likes     PostLike[]
+
+  /// 广场列表按「运动+城市+时间」查询，建复合索引
+  @@index([sport, city, createdAt])
+  @@index([userId])
+  @@map("posts")
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  postId    String
+  userId    String
+  content   String
+  createdAt DateTime @default(now())
+
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([postId])
+  @@map("comments")
+}
+
+/// 点赞：用户与帖子唯一约束，防止重复点赞
+model PostLike {
+  postId    String
+  userId    String
+  createdAt DateTime @default(now())
+
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([postId, userId])
+  @@map("post_likes")
+}
+
+/// 评分申请（需求文档 2.1.2）：AI 辅助分析 + 人工评审
+model RatingApplication {
+  id            String   @id @default(uuid())
+  userId        String
+  /// 三段动作视频的 OSS 地址
+  forehandVideo String
+  backhandVideo String
+  serveVideo    String
+  /// 比赛凭证图片 OSS 地址
+  proofs        String[] @default([])
+  /// 待审核 / 审核中 / 已完成 / 已驳回
+  status        String   @default("待审核")
+  rejectReason  String?
+  submittedAt   DateTime @default(now())
+
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  matches       MatchRecord[]
+  result        RatingResult?
+
+  @@index([userId, submittedAt])
+  @@index([status])
+  @@map("rating_applications")
+}
+
+/// 比赛记录（评分申请的加分材料）
+model MatchRecord {
+  id            String   @id @default(uuid())
+  applicationId String
+  name          String
+  date          String
+  opponent      String   @default("")
+  score         String   @default("")
+  /// 胜 / 负
+  result        String
+
+  application   RatingApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+  @@map("match_records")
+}
+
+/// 评审结果：由认证教练在后台录入
+model RatingResult {
+  id            String   @id @default(uuid())
+  applicationId String   @unique
+  /// NTRP 总评
+  ntrp          String
+  /// 单项评分 1~10
+  forehand      Int
+  backhand      Int
+  serve         Int
+  comment       String   @default("")
+  reviewerId    String?
+  /// 评分有效期 12 个月
+  expireAt      DateTime
+  createdAt     DateTime @default(now())
+
+  application   RatingApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@map("rating_results")
+}
+
+/// 成长记录媒体文件夹。每个用户首次使用时自动创建默认文件夹「网球高手」
+model MediaFolder {
+  id        String   @id @default(uuid())
+  userId    String
+  name      String
+  /// 默认文件夹不可删除/重命名，上传未选文件夹时落入此处
+  isDefault Boolean  @default(false)
+  sort      Int      @default(0)
+  createdAt DateTime @default(now())
+
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  medias    MediaItem[]
+
+  /// 同一用户下文件夹名不重复
+  @@unique([userId, name])
+  @@index([userId, sort])
+  @@map("media_folders")
+}
+
+/// 媒体文件（视频/图片），文件本体在 OSS，这里只存元数据
+model MediaItem {
+  id        String   @id @default(uuid())
+  userId    String
+  folderId  String
+  /// video / image
+  type      String
+  /// OSS 地址
+  url       String
+  /// 封面图（视频首帧）
+  cover     String   @default("")
+  title     String   @default("")
+  /// 视频时长（秒）
+  duration  Int      @default(0)
+  /// 文件大小（字节）
+  size      Int      @default(0)
+  createdAt DateTime @default(now())
+  deletedAt DateTime?
+
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folder    MediaFolder    @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  analyses  AnalysisTask[]
+
+  @@index([userId, folderId, createdAt])
+  @@map("media_items")
+}
+
+/// AI 分析任务
+model AnalysisTask {
+  id        String   @id @default(uuid())
+  userId    String
+  mediaId   String
+  /// action（Gemini 动作分析）/ match（Good-Tennis 比赛分析）
+  kind      String
+  /// pending / running / done / failed
+  status    String   @default("pending")
+  /// 动作类型：正手/反手/发球/截击/高压/切削（action 任务用）
+  shotType  String   @default("")
+  /// 从视频截帧时的时间点（秒），直接传图片时为 null
+  frameTime Float?
+  /// 实际参与分析的图片（截帧结果或原图）OSS 地址
+  inputImage String  @default("")
+  /// Gemini 返回的标注教学图 OSS 地址
+  outputImage String @default("")
+  /// 文字分析（准备/击球/结束三阶段的问题与建议）
+  report    String   @default("")
+  /// Good-Tennis 输出的结构化数据（跑动距离、回合数、热力图地址等）
+  metrics   Json?
+  errorMsg  String?
+  createdAt DateTime @default(now())
+  finishedAt DateTime?
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  media     MediaItem @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([status])
+  @@map("analysis_tasks")
+}
+
+/// 打球打卡：成长记录日历的数据源
+model CheckIn {
+  id        String   @id @default(uuid())
+  userId    String
+  /// 打球日期（归一到当天 00:00，便于按天去重）
+  date      DateTime @db.Date
+  /// 时长（分钟）
+  minutes   Int      @default(0)
+  /// 类型：训练 / 比赛 / 双打 / 单打
+  kind      String   @default("训练")
+  /// 自评状态 1~5
+  feeling   Int      @default(3)
+  note      String   @default("")
+  /// 是否由上传素材自动生成
+  auto      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// 一天一条，重复打卡走更新
+  @@unique([userId, date])
+  @@index([userId, date])
+  @@map("check_ins")
+}
+
+/// 每周成长周报（需求文档 2.2.4）
+model WeeklyReport {
+  id         String   @id @default(uuid())
+  userId     String
+  /// 周起始日（周一）
+  weekStart  DateTime @db.Date
+  /// 本周打球次数
+  sessions   Int      @default(0)
+  /// 本周总时长（分钟）
+  minutes    Int      @default(0)
+  /// 本周完成的分析次数
+  analyses   Int      @default(0)
+  /// 与上周对比的次数差
+  sessionDiff Int     @default(0)
+  /// 高频技术问题（从本周分析报告汇总）
+  issues     String[] @default([])
+  /// AI 生成的点评与下周建议
+  summary    String   @default("")
+  advice     String[] @default([])
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, weekStart])
+  @@map("weekly_reports")
+}
+
+/// 热点资讯（需求文档 2.2.5）：服务端每 10 分钟抓取，按 heat 排序
+model Headline {
+  id          String   @id @default(uuid())
+  sport       String
+  title       String
+  summary     String   @default("")
+  /// 原文链接，版权考虑只存标题摘要，正文跳原站
+  sourceUrl   String
+  source      String   @default("")
+  thumbnail   String   @default("")
+  /// 热度分：阅读/评论/点赞/时间衰减 加权
+  heat        Float    @default(0)
+  publishedAt DateTime
+  fetchedAt   DateTime @default(now())
+  /// 服务端侧过期时间，与客户端 24h 缓存策略对应
+  expireAt    DateTime
+
+  /// 去重：同一条原文不重复入库
+  @@unique([sourceUrl])
+  @@index([sport, heat])
+  @@index([expireAt])
+  @@map("headlines")
+}

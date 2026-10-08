@@ -1,0 +1,142 @@
+.frames {
+  padding: 24px 24px 60px;
+
+  &__loading {
+    padding-top: 200px;
+    text-align: center;
+    font-size: 26px;
+    color: #bbb;
+  }
+
+  &__tip {
+    font-size: 24px;
+    color: #999;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  &__notice {
+    margin-top: 8px;
+    padding: 20px 24px;
+    background: #fff8e1;
+    border-radius: 12px;
+    font-size: 22px;
+    color: #a1887f;
+    line-height: 1.6;
+  }
+
+  &__error {
+    padding-top: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__error-icon {
+    font-size: 80px;
+    line-height: 1;
+  }
+
+  &__error-text {
+    margin-top: 24px;
+    font-size: 28px;
+    color: #e53935;
+    text-align: center;
+  }
+
+  &__error-hint {
+    margin-top: 20px;
+    padding: 0 40px;
+    font-size: 23px;
+    color: #999;
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  &__fine {
+    margin-top: 32px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  &__fine-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  &__fine-label {
+    font-size: 26px;
+    color: #666;
+  }
+
+  &__fine-value {
+    font-size: 30px;
+    font-weight: 600;
+    color: #2e7d32;
+  }
+
+  &__fine-range {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    color: #bbb;
+  }
+
+  &__footer {
+    margin-top: 48px;
+    padding: 0 24px;
+  }
+}
+
+.frame-cell {
+  width: 33.33%;
+  padding: 6px;
+  box-sizing: border-box;
+
+  &__cover {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    border-radius: 12px;
+    background: #eceff1;
+    border: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  &.is-active .frame-cell__cover {
+    border-color: #2e7d32;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__placeholder {
+    font-size: 44px;
+    opacity: 0.5;
+  }
+
+  &__time {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    font-size: 20px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 6px;
+    padding: 2px 10px;
+  }
+}

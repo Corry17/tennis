@@ -1,0 +1,110 @@
+.squads {
+  /* 头像横条区域：比内容区底色稍深，左右负 margin 抵消 feed 的 padding，实现贴边 */
+  &__avatar-box {
+    margin: 0 -20px;
+    padding: 0 20px;
+    background: linear-gradient(180deg, #dcefe1 0%, #e4f2e8 100%);
+  }
+
+  /* ========== 圆形头像横条（类似底部 TabBar） ========== */
+  &__avatars {
+    padding: 24px 0 16px;
+    white-space: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__avatars-inner {
+    display: inline-flex;
+    align-items: flex-start;
+  }
+
+  &__group {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__group-label {
+    writing-mode: vertical-rl;
+    font-size: 20px;
+    color: #bbb;
+    margin: 0 8px;
+    padding: 8px 4px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    letter-spacing: 2px;
+  }
+
+  &__avatar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 12px;
+    width: 110px;
+    flex-shrink: 0;
+    padding: 8px 0;
+
+    &.is-active .squads__avatar-circle {
+      border-color: #1e6b2e;
+      background: #e8f5e9;
+      box-shadow: 0 0 0 4px rgba(30, 107, 46, 0.15);
+    }
+
+    &.is-reorder .squads__avatar-circle {
+      animation: pulse 0.8s ease-in-out infinite;
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  &__avatar-circle {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s;
+    box-sizing: border-box;
+  }
+
+  &__avatar-circle--add {
+    border: 3px dashed #a5d6a7;
+    background: #f4faf5;
+    color: #1e6b2e;
+    font-size: 44px;
+  }
+
+  &__avatar-emoji {
+    font-size: 50px;
+    line-height: 1;
+  }
+
+  &__avatar-name {
+    display: block;
+    margin-top: 10px;
+    font-size: 22px;
+    color: #4a5a4c;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 110px;
+  }
+}
+
+.squad__badge--private {
+  color: #7b1fa2;
+  background: #f3e5f5;
+}
+
+.squad__badge--admin {
+  color: #1565c0;
+  background: #e3f2fd;
+}

@@ -1,0 +1,42 @@
+/* 自定义 TabBar 页的底部留白 */
+.page {
+  padding-bottom: 140px;
+}
+
+/* 占位页通用样式 */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 240px;
+
+  &__icon {
+    font-size: 120px;
+    line-height: 1;
+  }
+
+  &__title {
+    margin-top: 32px;
+    font-size: 40px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  &__desc {
+    margin-top: 20px;
+    padding: 0 90px;
+    text-align: center;
+    font-size: 26px;
+    color: #999;
+    line-height: 1.6;
+  }
+
+  &__badge {
+    margin-top: 40px;
+    padding: 8px 32px;
+    border-radius: 28px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 24px;
+  }
+}

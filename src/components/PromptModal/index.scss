@@ -1,0 +1,60 @@
+.prompt {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &__box {
+    width: 580px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 44px 40px 0;
+  }
+
+  &__title {
+    display: block;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  &__input {
+    margin-top: 36px;
+    height: 84px;
+    background: #f5f6f7;
+    border-radius: 12px;
+    padding: 0 24px;
+    font-size: 28px;
+  }
+
+  &__actions {
+    display: flex;
+    margin-top: 40px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  &__btn {
+    flex: 1;
+    height: 100px;
+    line-height: 100px;
+    text-align: center;
+    font-size: 32px;
+    color: #888;
+
+    &:first-child {
+      border-right: 1px solid #f0f0f0;
+    }
+  }
+
+  &__btn--primary {
+    color: #2e7d32;
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,30 @@
+/* 业务表单共用样式：750 设计稿，保留现有墨绿与暖灰主题。 */
+.biz-body { padding: 28px 32px; box-sizing: border-box; }
+.biz-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.biz-row--between { justify-content: space-between; }
+.biz-title { display: block; font-size: 34px; line-height: 1.45; font-weight: 600; color: var(--ui-ink); margin-bottom: 20px; }
+.biz-note { display: block; font-size: 24px; line-height: 1.7; color: var(--ui-muted); margin: 16px 0; }
+.biz-error { display: block; color: #b91c1c; font-size: 24px; padding: 16px 0; line-height: 1.5; }
+.biz-label { display: block; color: #292524; font-size: 26px; margin: 20px 0 8px; }
+.biz-input { box-sizing: border-box; width: 100%; min-width: 0; height: 96px; padding: 20px 24px; background: #f7f8f5; border: 1px solid var(--ui-line); border-radius: 16px; font-size: 28px; color: var(--ui-ink); caret-color: var(--ui-primary); }
+.biz-input:focus-within { border-color: var(--ui-primary); background: var(--ui-surface); }
+.biz-textarea { min-height: 160px; height: 180px; }
+.biz-button { margin: 0; min-height: 88px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 28px; border-radius: 16px; font-size: 26px; font-weight: 500; line-height: 1.4; background: var(--ui-primary); color: #fff; border: 1px solid transparent; box-sizing: border-box; transition: background-color .18s ease, opacity .18s ease; }
+.biz-button::after { border: 0; }
+.biz-button--secondary { color: var(--ui-primary); background: var(--ui-soft); border-color: transparent; }
+.biz-button--danger { color: var(--ui-danger); background: #fcf0ed; border-color: transparent; }
+.biz-button[disabled] { background: #e7e5e4; border-color: #e7e5e4; color: #57534e; }
+.biz-button:active { opacity: .8; }
+.biz-button:focus-visible, .biz-input:focus-visible { outline: 3px solid #15803d; outline-offset: 3px; }
+.biz-chip { min-height: 88px; margin: 0; padding: 16px 22px; font-size: 26px; border: 1px solid var(--ui-line); border-radius: 16px; background: var(--ui-surface); color: var(--ui-muted); line-height: 1.4; display: inline-flex; align-items: center; justify-content: center; }
+.biz-chip::after { border: 0; }
+.biz-chip.is-selected { background: var(--ui-soft); color: var(--ui-primary); border-color: var(--ui-primary); font-weight: 600; }
+.biz-empty { text-align: center; padding: 64px 24px; color: #57534e; line-height: 1.8; font-size: 28px; }
+.biz-sheet { position: fixed; inset: 0; z-index: 300; background: rgba(28,25,23,.45); display: flex; align-items: flex-end; }
+.biz-sheet__panel { box-sizing: border-box; width: 100%; max-height: 90vh; overflow-y: auto; background: var(--ui-surface); border-radius: 32px 32px 0 0; padding: 36px 32px calc(32px + env(safe-area-inset-bottom)); }
+.biz-sheet__panel > .biz-row:last-child { position: sticky; bottom: -32px; padding: 20px 0; background: var(--ui-surface); border-top: 1px solid var(--ui-line); }
+.biz-sheet__panel > .biz-row:last-child > .biz-button { flex: 1; }
+@media (min-width: 768PX) { .biz-sheet { align-items: center; justify-content: center; } .biz-sheet__panel { max-width: 520PX; border-radius: 24px; } }
+.biz-sheet__panel .biz-row { margin-top: 16px; }
+.biz-section { padding: 28px; margin-bottom: 20px; background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: 24px; }
+.biz-meta { font-size: 24px; color: #57534e; line-height: 1.5; }

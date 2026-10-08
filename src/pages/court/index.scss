@@ -1,0 +1,133 @@
+@import '../../styles/business.scss';
+.ct-page .biz-row { margin-top: 20px; }
+.ct-page .biz-input { margin-top: 16px; }
+
+.ct-page {
+  background: #f6f5f2;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.ct-header { padding: 32px 32px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.ct-card .biz-row { border-top: 1px solid var(--ui-line); justify-content: space-between; padding-top: 20px; gap: 12px; }
+.ct-page .scope-notice { margin: 0; }
+
+.ct-header__title {
+  display: block;
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--ui-ink);
+}
+
+.ct-header__desc {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  color: var(--ui-muted);
+}
+
+.ct-list {
+  padding: 0 32px 24px;
+  box-sizing: border-box;
+}
+
+.ct-card {
+  background: #fff;
+  border-radius: 24px;
+  border: 1px solid var(--ui-line);
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.ct-card__head {
+  display: flex;
+  align-items: center;
+}
+
+.ct-card__icon {
+  width: 96px;
+  height: 108px;
+  border-radius: 16px;
+  background: var(--ui-soft);
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ct-card__info {
+  flex: 1;
+  margin-left: 14px;
+}
+
+.ct-card__name {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.ct-card__score {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 20px;
+}
+
+.ct-card__score-num {
+  font-size: 22px;
+  font-weight: 600;
+  color: #78716c;
+  margin-left: 6px;
+}
+
+.ct-card__addr {
+  display: block;
+  margin-top: 10px;
+  font-size: 23px;
+  color: var(--ui-muted);
+  padding-left: 0;
+}
+
+.ct-card__row {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+  padding-left: 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ct-card__detail {
+  font-size: 22px;
+  color: #78716c;
+}
+
+.ct-card__price {
+  font-size: 24px;
+  font-weight: 700;
+  color: #14532d;
+}
+
+.ct-card__tags {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-left: 0;
+}
+
+.ct-card__tag {
+  font-size: 20px;
+  color: #14532d;
+  background: #e8f5e9;
+  border-radius: 10px;
+  padding: 2px 14px;
+}
+
+.ct-more {
+  text-align: center;
+  padding: 32px 0;
+  font-size: 22px;
+  color: #c7c2bc;
+}

@@ -1,0 +1,238 @@
+.analysis {
+  padding: 24px 24px 60px;
+
+  &__section {
+    margin: 28px 4px 16px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  &__footer {
+    margin-top: 48px;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__tip {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 22px;
+    color: #999;
+    line-height: 1.6;
+  }
+}
+
+/* 分析类型卡片 */
+.kind-row {
+  display: flex;
+}
+
+.kind-card {
+  flex: 1;
+  background: #fff;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 28px 20px;
+  margin-right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &:last-child {
+    margin-right: 0;
+  }
+
+  &.is-active {
+    border-color: #2e7d32;
+    background: #f1f8f2;
+  }
+
+  &__icon {
+    font-size: 46px;
+    line-height: 1;
+  }
+
+  &__title {
+    margin-top: 14px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  &__desc {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 21px;
+    color: #999;
+    line-height: 1.5;
+  }
+}
+
+/* 素材 / 帧 选择卡片 */
+.picker-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+
+  &__empty {
+    height: 180px;
+    border: 2px dashed #c8e6c9;
+    border-radius: 16px;
+    background: #f9fdf9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__empty-icon {
+    font-size: 48px;
+    line-height: 1;
+  }
+
+  &__empty-text {
+    margin-top: 12px;
+    font-size: 26px;
+    color: #2e7d32;
+  }
+
+  &__filled {
+    display: flex;
+    align-items: center;
+    padding: 24px;
+  }
+
+  &__thumb {
+    width: 140px;
+    height: 140px;
+    border-radius: 12px;
+    background: #eceff1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__icon {
+    font-size: 48px;
+    opacity: 0.6;
+  }
+
+  &__info {
+    flex: 1;
+    margin-left: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__name {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  &__hint {
+    margin-top: 10px;
+    font-size: 22px;
+    color: #aaa;
+  }
+
+  &__arrow {
+    color: #ccc;
+    font-size: 36px;
+  }
+}
+
+/* 动作类型 */
+.shot-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.shot-chip {
+  padding: 16px 30px;
+  margin: 0 16px 16px 0;
+  background: #fff;
+  border-radius: 32px;
+  font-size: 26px;
+  color: #666;
+
+  &.is-active {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-weight: 600;
+  }
+}
+
+/* 历史记录 */
+.record {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 20px;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__kind {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  &__status {
+    font-size: 22px;
+    border-radius: 6px;
+    padding: 4px 14px;
+
+    &.is-pending,
+    &.is-running {
+      color: #ff7043;
+      background: #fff3e0;
+    }
+
+    &.is-done {
+      color: #2e7d32;
+      background: #e8f5e9;
+    }
+
+    &.is-failed {
+      color: #e53935;
+      background: #ffebee;
+    }
+  }
+
+  &__desc {
+    display: block;
+    margin-top: 16px;
+    font-size: 24px;
+    color: #888;
+  }
+
+  &__summary {
+    display: block;
+    margin-top: 14px;
+    font-size: 26px;
+    color: #444;
+    line-height: 1.6;
+  }
+
+  &__time {
+    display: block;
+    margin-top: 18px;
+    font-size: 22px;
+    color: #bbb;
+  }
+}

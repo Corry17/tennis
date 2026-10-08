@@ -1,0 +1,57 @@
+/* 全局样式与主题变量 */
+
+:root, page {
+  --ui-primary: #14532d;
+  --ui-ink: #20382e;
+  --ui-muted: #627267;
+  --ui-canvas: #f6f5f2;
+  --ui-surface: #ffffff;
+  --ui-soft: #e8eee8;
+  --ui-line: #dfe5df;
+  --ui-accent: #d5f000;
+  --ui-danger: #a33d32;
+}
+page {
+  background-color: var(--ui-canvas);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 28px;
+  color: var(--ui-ink);
+  line-height: 1.5;
+}
+.ui-text-button, .ui-icon-button {
+  margin: 0; min-height: 88px; padding: 12px 0; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: transparent; color: var(--ui-primary); font-size: 26px; line-height: 1.4;
+}
+.ui-text-button::after, .ui-icon-button::after { border: none; }
+.ui-icon-button { width: 88px; flex-shrink: 0; padding: 20px; border-radius: 16px; }
+.ui-text-button:active, .ui-icon-button:active { opacity: .65; }
+.ui-text-button:focus-visible, .ui-icon-button:focus-visible { outline: 3px solid var(--ui-primary); outline-offset: 2px; }
+::selection { color: var(--ui-ink); background: #dce9d5; }
+@media (prefers-reduced-motion: reduce) {
+  .biz-sheet, .tabbar *, .home *, .plaza__tab { animation: none !important; transition: none !important; }
+}
+/* H5 宽屏保留手机阅读宽度，PX 不参与 Taro 设计稿换算。 */
+@media (min-width: 768PX) {
+  .home, .mine, .plaza, .vi-page, .mt-page, .ct-page, .reminder-page, .personal-matches { max-width: 520PX; margin-left: auto; margin-right: auto; }
+  .tabbar { max-width: 520PX; margin: auto; }
+}
+
+/* 主题色（网球绿） */
+$primary: #14532d;
+
+.btn-primary {
+  background-color: $primary;
+  color: #fff;
+  border-radius: 44px;
+  font-size: 32px;
+
+  &::after {
+    border: none;
+  }
+
+  &[disabled] {
+    background-color: #a5d6a7;
+    color: #fff;
+  }
+}

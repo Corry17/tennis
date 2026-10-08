@@ -1,0 +1,60 @@
+/* 广场详情页通用样式 */
+.detail-page {
+  padding: 24px 24px 60px;
+  background: #f6f7f5;
+}
+
+/* 白卡 */
+.dcard {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+
+  &__title {
+    display: block;
+    font-size: 30px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+  }
+}
+
+/* 主操作按钮 */
+.main-btn {
+  height: 96px;
+  line-height: 96px;
+  text-align: center;
+  border-radius: 48px;
+  font-size: 30px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--sport-primary, #1e6b2e);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+
+  &.is-off {
+    background: #f0f0f0;
+    color: #999;
+    box-shadow: none;
+  }
+}
+
+/* 返回空态 */
+.detail-missing {
+  padding-top: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 28px;
+  color: #999;
+
+  &__back {
+    margin-top: 40px;
+    padding: 18px 56px;
+    background: var(--sport-primary, #1e6b2e);
+    color: #fff;
+    border-radius: 44px;
+    font-size: 28px;
+  }
+}

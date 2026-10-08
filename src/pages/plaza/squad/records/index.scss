@@ -1,0 +1,108 @@
+.sr-page {
+  background: #f6f5f2;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.sr-filters {
+  display: flex;
+  padding: 16px 20px;
+  gap: 12px;
+}
+
+.sr-filter {
+  padding: 8px 24px;
+  border-radius: 20px;
+  font-size: 25px;
+  font-weight: 600;
+  color: #a8a29e;
+  background: #fff;
+  border: 1px solid rgba(28,25,23,0.06);
+
+  &.is-active {
+    color: #fff;
+    background: #14532d;
+    border-color: #14532d;
+  }
+}
+
+.sr-list {
+  padding: 0 20px;
+}
+
+.sr-empty {
+  padding: 80px 0;
+  text-align: center;
+}
+
+.sr-empty-text {
+  font-size: 26px;
+  color: #a8a29e;
+}
+
+.sr-record {
+  display: flex;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid rgba(28,25,23,0.06);
+  padding: 20px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.sr-record-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 28px;
+}
+
+.sr-record-body {
+  flex: 1;
+  margin-left: 16px;
+}
+
+.sr-record-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sr-record-label {
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.sr-record-time {
+  font-size: 21px;
+  color: #a8a29e;
+}
+
+.sr-record-squad {
+  display: block;
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #57534e;
+}
+
+.sr-record-extra {
+  display: block;
+  margin-top: 6px;
+  font-size: 22px;
+  color: #a8a29e;
+}
+
+.sr-record-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #dc2626;
+}

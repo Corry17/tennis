@@ -1,0 +1,930 @@
+/* 广场各 tab 内容区统一样式 —— 圆润卡片 + 细节阴影 + 绿色主题点缀 */
+
+/* ---------- 通用 ---------- */
+.feed {
+  padding: 0 32px 40px;
+
+  &__section {
+    padding: 32px 4px 16px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #222;
+  }
+
+  &__end {
+    text-align: center;
+    font-size: 22px;
+    color: #c4c4c4;
+    padding: 40px 0;
+  }
+
+  /* 未登录提示条 */
+  .forum__login-hint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid rgba(28, 25, 23, 0.06);
+  }
+
+  .forum__login-text {
+    font-size: 26px;
+    color: #999;
+  }
+
+  .forum__login-action {
+    font-size: 26px;
+    color: var(--sport-primary, #1e6b2e);
+    font-weight: 600;
+  }
+
+  &__empty {
+    margin: 24px 20px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 100px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid rgba(28, 25, 23, 0.06);
+  }
+
+  &__empty-icon {
+    font-size: 80px;
+    line-height: 1;
+  }
+
+  &__empty-text {
+    margin-top: 24px;
+    font-size: 26px;
+    color: #bbb;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  &__hint {
+    padding: 24px 4px;
+    font-size: 24px;
+    color: #999;
+  }
+}
+
+/* ---------- Banner 轮播 ---------- */
+.banner {
+  height: 368px;
+  padding: 24px 32px 0;
+
+  &__item {
+    position: relative;
+    height: 344px;
+    padding: 28px 32px 36px;
+    box-sizing: border-box;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    background: var(--sport-primary);
+    overflow: hidden;
+  }
+
+  &__meta, &__footer { display: flex; align-items: center; gap: 12px; font-size: 22px; color: #e3ede5; }
+  &__footer { justify-content: space-between; }
+
+
+  &__item:active { opacity: .9; }
+
+  &__title {
+    font-size: 34px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* ---------- 赛事比分：单张圆角卡片，两端队名 + 中间大比分 ---------- */
+.score {
+  padding: 24px 32px 0;
+
+  &__card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(28, 25, 23, 0.06);
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+  }
+
+  &__team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+
+  &__team--right {
+    flex-direction: column-reverse;
+  }
+
+  &__icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+
+  &__team--right &__icon {
+    margin-bottom: 0;
+    margin-top: 8px;
+  }
+
+  &__name {
+    font-size: 24px;
+    color: #444;
+    font-weight: 600;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 120px;
+  }
+
+  &__middle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 16px;
+  }
+
+  &__num {
+    font-size: 42px;
+    font-weight: 800;
+    color: #222;
+    letter-spacing: 4px;
+  }
+
+  &__league {
+    margin-top: 8px;
+    font-size: 22px;
+    color: #999;
+  }
+
+  &__status {
+    margin-top: 4px;
+    font-size: 20px;
+    color: #aaa;
+  }
+
+  &__badge {
+    margin-top: 4px;
+    font-size: 20px;
+    color: var(--sport-primary);
+    background: var(--sport-soft);
+    border-radius: 20px;
+    padding: 2px 14px;
+  }
+}
+
+/* ---------- 头条资讯卡 ---------- */
+.news {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(28, 25, 23, 0.06);
+
+  &__main {
+    display: flex;
+  }
+
+  &__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-right: 16px;
+  }
+
+  &__title {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--ui-ink);
+    line-height: 1.55;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  &__top {
+    font-size: 20px;
+    color: #999;
+    background: #f0f0f0;
+    border-radius: 6px;
+    padding: 2px 10px;
+    margin-right: 10px;
+  }
+
+  &__comments,
+  &__hot {
+    font-size: 22px;
+    color: #999;
+    background: #f5f5f5;
+    border-radius: 20px;
+    padding: 4px 16px;
+    margin-right: 10px;
+  }
+
+  &__hot {
+    color: #e67e22;
+    background: #fef5e7;
+  }
+
+  &__tag {
+    font-size: 22px;
+    color: var(--sport-primary);
+    background: var(--sport-soft);
+    border-radius: 20px;
+    padding: 4px 16px;
+  }
+
+  &__thumb {
+    width: 124px;
+    height: 140px;
+    background: var(--ui-soft);
+    border-radius: 14px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__thumb-emoji {
+    font-size: 56px;
+    opacity: 0.5;
+  }
+
+  &__reactions {
+    display: flex;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f2f2f2;
+  }
+
+  &__reaction {
+    display: flex;
+    align-items: center;
+    background: #f5f6f7;
+    border-radius: 28px;
+    padding: 8px 22px;
+    margin-right: 14px;
+  }
+
+  &__reaction-emoji {
+    font-size: 24px;
+    margin-right: 8px;
+  }
+
+  &__reaction-count {
+    font-size: 21px;
+    color: #888;
+  }
+}
+
+/* ---------- 圈子 ---------- */
+/* 圈子卡片：封面式（v2 重构） */
+.circle {
+  background: #fff;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(28, 25, 23, 0.06);
+  overflow: hidden;
+
+  /* 封面区 */
+  &__cover {
+    position: relative;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__cover-emoji {
+    font-size: 72px;
+    line-height: 1;
+    opacity: 0.9;
+  }
+
+  &__cover-count {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    font-size: 22px;
+    color: #57534e;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 20px;
+    padding: 4px 16px;
+  }
+
+  /* 信息区 */
+  &__body {
+    padding: 20px 24px 22px;
+  }
+
+  &__title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__name {
+    flex: 1;
+    font-size: 30px;
+    font-weight: 700;
+    color: #1c1917;
+    margin-right: 16px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__desc {
+    display: block;
+    margin-top: 8px;
+    font-size: 24px;
+    color: #78716c;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 动态摘要 */
+  &__post {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: #f6f5f2;
+    border-radius: 12px;
+  }
+
+  &__post-author {
+    font-size: 21px;
+    font-weight: 600;
+    color: #14532d;
+    margin-right: 10px;
+  }
+
+  &__post-content {
+    font-size: 23px;
+    color: #57534e;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__stat {
+    display: block;
+    margin-top: 12px;
+    font-size: 22px;
+    color: #a8a29e;
+  }
+
+  &__btn {
+    flex-shrink: 0;
+    font-size: 23px;
+    color: #fff;
+    background: var(--sport-primary);
+    border-radius: 18px;
+    padding: 8px 24px;
+
+    &.is-joined {
+      color: #a8a29e;
+      background: #f2f0ed;
+    }
+  }
+}
+
+/* ---------- 小队 ---------- */
+.squad {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(28, 25, 23, 0.06);
+
+  /* 队徽 */
+  &__crest {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: #f6f5f2;
+    border: 1px solid rgba(28, 25, 23, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    &.is-recruiting {
+      background: #14532d;
+      border-color: #14532d;
+    }
+
+    &.is-private {
+      background: #f3e5f5;
+      border-color: #7c3aed;
+    }
+  }
+
+  &__crest-emoji {
+    font-size: 40px;
+    line-height: 1;
+  }
+
+  &__body {
+    flex: 1;
+    margin-left: 20px;
+    overflow: hidden;
+  }
+
+  &__title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__name {
+    flex: 1;
+    font-size: 30px;
+    font-weight: 700;
+    color: #1c1917;
+    margin-right: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__code {
+    flex-shrink: 0;
+    font-size: 20px;
+    color: #a8a29e;
+    font-family: monospace;
+    letter-spacing: 1px;
+  }
+
+  /* 成员头像堆叠 */
+  &__members {
+    display: flex;
+    align-items: center;
+    margin-top: 14px;
+  }
+
+  &__member {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    margin-right: -10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  &__member-letter {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  &__member-count {
+    margin-left: 18px;
+    font-size: 22px;
+    color: #a8a29e;
+  }
+
+  &__desc {
+    display: block;
+    margin-top: 10px;
+    font-size: 23px;
+    color: #78716c;
+  }
+
+  &__badge {
+    margin-left: 14px;
+    font-size: 20px;
+    color: #e67e22;
+    background: #fef5e7;
+    border-radius: 6px;
+    padding: 2px 12px;
+
+    &--mine {
+      color: var(--sport-primary);
+      background: var(--sport-soft);
+    }
+  }
+
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  &__badge {
+    font-size: 20px;
+    color: #78716c;
+    background: #f6f5f2;
+    border-radius: 12px;
+    padding: 4px 14px;
+    margin: 0 10px 6px 0;
+
+    &--recruit {
+      color: #fff;
+      background: #14532d;
+      font-weight: 600;
+    }
+
+    &--private {
+      color: #7c3aed;
+      background: #f3e5f5;
+    }
+
+    &--mine {
+      color: #14532d;
+      background: #e8f5e9;
+    }
+
+    &--admin {
+      color: #1d4ed8;
+      background: #dbeafe;
+    }
+  }
+
+  &__arrow {
+    color: #c7c2bc;
+    font-size: 36px;
+    margin-left: 12px;
+  }
+
+  &__create {
+    margin: 28px 0 0;
+    padding: 28px;
+    text-align: center;
+    font-size: 28px;
+    color: var(--sport-primary);
+    background: #fff;
+    border: 2px dashed #c8e6c9;
+    border-radius: 18px;
+  }
+}
+
+/* ---------- 赛事 ---------- */
+.event {
+  background: #fff;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  padding: 28px;
+  border: 1px solid rgba(28, 25, 23, 0.06);
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  &__name {
+    flex: 1;
+    font-size: 30px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.4;
+  }
+
+  &__status {
+    flex-shrink: 0;
+    margin-left: 16px;
+    font-size: 22px;
+    border-radius: 8px;
+    padding: 4px 14px;
+
+    &.is-open {
+      color: var(--sport-primary);
+      background: var(--sport-soft);
+    }
+
+    &.is-live {
+      color: #e67e22;
+      background: #fef5e7;
+    }
+
+    &.is-done {
+      color: #999;
+      background: #f0f0f0;
+    }
+  }
+
+  &__info {
+    margin-top: 16px;
+    font-size: 24px;
+    color: #888;
+  }
+
+  &__progress {
+    display: flex;
+    align-items: center;
+    margin-top: 24px;
+  }
+
+  &__bar {
+    flex: 1;
+    height: 10px;
+    background: #f0f0f0;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  &__bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sport-primary), var(--sport-primary));
+    border-radius: 5px;
+  }
+
+  &__count {
+    margin-left: 20px;
+    font-size: 22px;
+    color: #999;
+    flex-shrink: 0;
+  }
+
+  &__joined {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 22px;
+    color: var(--sport-primary);
+    background: var(--sport-soft);
+    border-radius: 20px;
+    padding: 6px 20px;
+  }
+}
+
+/* ---------- 论坛帖子卡 ---------- */
+.post {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(28, 25, 23, 0.06);
+
+  &__head {
+    display: flex;
+    align-items: center;
+  }
+
+  &__avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid rgba(28, 25, 23, 0.1);
+    color: #14532d;
+    font-size: 32px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__meta {
+    flex: 1;
+    margin-left: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__author {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  &__sub {
+    margin-top: 6px;
+    font-size: 22px;
+    color: #aaa;
+  }
+
+  &__tag {
+    font-size: 22px;
+    color: var(--sport-primary);
+    background: var(--sport-soft);
+    border-radius: 20px;
+    padding: 4px 16px;
+  }
+
+  &__content {
+    margin-top: 20px;
+    font-size: 28px;
+    color: #333;
+    line-height: 1.7;
+  }
+
+  &__images {
+    margin-top: 20px;
+    display: flex;
+  }
+
+  &__image {
+    width: 200px;
+    height: 200px;
+    border-radius: 14px;
+    margin-right: 12px;
+    background: #f0f0f0;
+  }
+
+  &__actions {
+    margin-top: 20px;
+    display: flex;
+  }
+
+  &__action {
+    flex: 1;
+    text-align: center;
+    font-size: 23px;
+    color: #777;
+    background: #f5f6f7;
+    border-radius: 36px;
+    padding: 14px 0;
+    margin-right: 14px;
+
+    &:last-child {
+      margin-right: 0;
+    }
+
+    &.is-liked {
+      background: #ffebee;
+      color: #e53935;
+    }
+  }
+}
+
+/* ===== 赛事列表：发布入口 + 审核标记 ===== */
+.matches__create {
+  margin: 0 0 16px;
+  padding: 22px;
+  text-align: center;
+  font-size: 27px;
+  font-weight: 600;
+  color: #14532d;
+  background: #fff;
+  border: 1px dashed #b6cfbb;
+  border-radius: 16px;
+}
+
+.event__head-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.event__audit {
+  font-size: 19px;
+  color: #b45309;
+  background: #fef3c7;
+  border-radius: 8px;
+  padding: 2px 12px;
+  margin-bottom: 8px;
+
+  &--ok {
+    color: #15803d;
+    background: #dcfce7;
+  }
+}
+
+/* 发布赛事弹窗 */
+.matches__modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+}
+
+.matches__panel {
+  width: 100%;
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  padding: 36px 32px 0;
+  box-sizing: border-box;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.matches__title {
+  display: block;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.matches__sub {
+  display: block;
+  text-align: center;
+  font-size: 22px;
+  color: #a8a29e;
+  margin: 10px 0 24px;
+}
+
+.matches__input {
+  height: 84px;
+  background: #f6f5f2;
+  border-radius: 14px;
+  padding: 0 24px;
+  font-size: 27px;
+  margin-bottom: 16px;
+}
+
+.matches__label {
+  display: block;
+  font-size: 23px;
+  font-weight: 600;
+  color: #a8a29e;
+  margin: 16px 0 14px;
+}
+
+.matches__chips {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.matches__chip {
+  padding: 10px 24px;
+  background: #f6f5f2;
+  border: 1px solid rgba(28, 25, 23, 0.06);
+  border-radius: 16px;
+  font-size: 23px;
+  color: #57534e;
+  margin: 0 12px 12px 0;
+
+  &.is-active {
+    background: #14532d;
+    border-color: #14532d;
+    color: #fff;
+    font-weight: 600;
+  }
+}
+
+.matches__actions {
+  display: flex;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(28, 25, 23, 0.06);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.matches__btn {
+  flex: 1;
+  height: 92px;
+  line-height: 92px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 600;
+  border-radius: 18px;
+
+  &--cancel {
+    color: #78716c;
+    background: #f2f0ed;
+    margin-right: 20px;
+  }
+
+  &--ok {
+    color: #fff;
+    background: #14532d;
+
+    &.is-disabled {
+      background: #d6d3d1;
+    }
+  }
+}

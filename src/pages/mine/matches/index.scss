@@ -1,0 +1,4 @@
+@import '../../../styles/business.scss';
+.personal-matches { background: #f6f5f2; min-height: 100vh; padding-bottom: env(safe-area-inset-bottom); }
+.personal-matches .biz-row { margin: 24px 0; }
+.personal-score { color: #14532d; font-size: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }

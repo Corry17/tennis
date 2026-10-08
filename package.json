@@ -1,0 +1,58 @@
+{
+  "name": "tennis-miniapp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "网球小程序（微信 + 支付宝双端），详见 docs/网球小程序需求文档.md",
+  "templateInfo": {
+    "name": "default",
+    "typescript": true,
+    "css": "sass"
+  },
+  "browserslist": [
+    "last 3 versions",
+    "Android >= 4.1",
+    "ios >= 8"
+  ],
+  "scripts": {
+    "dev:weapp": "taro build --type weapp --watch",
+    "build:weapp": "taro build --type weapp",
+    "dev:alipay": "taro build --type alipay --watch",
+    "build:alipay": "taro build --type alipay",
+    "dev:h5": "taro build --type h5 --watch",
+    "build:h5": "taro build --type h5",
+    "test": "node --test tests/*.test.cjs",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run build:weapp && npm run build:alipay"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.24.4",
+    "@tarojs/components": "3.6.35",
+    "@tarojs/helper": "3.6.35",
+    "@tarojs/plugin-framework-react": "3.6.35",
+    "@tarojs/plugin-platform-alipay": "3.6.35",
+    "@tarojs/plugin-platform-h5": "^3.6.35",
+    "@tarojs/plugin-platform-weapp": "3.6.35",
+    "@tarojs/react": "3.6.35",
+    "@tarojs/router": "3.6.35",
+    "@tarojs/runtime": "3.6.35",
+    "@tarojs/shared": "3.6.35",
+    "@tarojs/taro": "3.6.35",
+    "@tarojs/taro-h5": "3.6.35",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.4",
+    "@pmmmwh/react-refresh-webpack-plugin": "^0.5.11",
+    "@tarojs/cli": "3.6.35",
+    "@tarojs/taro-loader": "3.6.35",
+    "@tarojs/webpack5-runner": "3.6.35",
+    "@types/node": "^20.12.7",
+    "@types/react": "^18.2.79",
+    "@types/webpack-env": "^1.18.4",
+    "babel-preset-taro": "3.6.35",
+    "react-refresh": "^0.14.0",
+    "typescript": "^5.4.5",
+    "webpack": "5.91.0"
+  }
+}

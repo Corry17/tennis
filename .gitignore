@@ -1,0 +1,60 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.swc/
+.idea/
+.vscode/
+
+# 第三方分析引擎，本地按需克隆（见 server/README.md）
+vendor/
+
+# 密钥、个人环境与本地数据库（仅提交示例配置）
+.env
+.env.*
+!.env.example
+!.env.sample
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.sqlite
+*.sqlite3
+*.db
+project.private.config.json
+
+# 生成内容与运行时文件
+lib/
+coverage/
+*.tsbuildinfo
+.cache/
+.taro/
+.uv-cache/
+.venv/
+__pycache__/
+*.pyc
+uploads/
+tmp/
+*.pt
+*.pth
+*.onnx
+*.mp4
+*.mov
+*.webm
+
+# 本机 IDE/Agent 资产不属于应用运行依赖
+.agents/
+.claude/
+.qoder/
+/agent/
+.planning/
+skills-lock.json
+
+# 原始视觉参考与个人附件，应用所需资源保留在 src 中
+/参考/
+/dqd.JPG
+/网球动作分析.pdf
+/docs/diag_*.png
+/docs/screenshot_*.png

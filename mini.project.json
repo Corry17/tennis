@@ -1,0 +1,8 @@
+{
+  "format": 2,
+  "miniprogramRoot": "dist/alipay/",
+  "compileOptions": {
+    "component2": true,
+    "enableNodeModuleBabelTransform": false
+  }
+}

@@ -1,0 +1,233 @@
+@import '../../styles/placeholder.scss';
+
+.growth {
+  padding: 24px;
+
+  &__guest {
+    padding: 200px 60px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__guest-icon {
+    font-size: 110px;
+    line-height: 1;
+  }
+
+  &__guest-title {
+    margin-top: 32px;
+    font-size: 40px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  &__guest-desc {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 26px;
+    color: #999;
+    line-height: 1.6;
+  }
+
+  &__guest-btn {
+    margin-top: 56px;
+    padding: 22px 68px;
+    background: #2e7d32;
+    color: #fff;
+    border-radius: 44px;
+    font-size: 30px;
+  }
+
+  /* 月度统计 */
+  &__stats {
+    display: flex;
+    background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);
+    border-radius: 20px;
+    padding: 36px 0;
+  }
+
+  &__stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__stat-num {
+    font-size: 48px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  &__stat-label {
+    margin-top: 8px;
+    font-size: 22px;
+    color: #fff;
+    opacity: 0.85;
+  }
+
+  &__card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 20px;
+  }
+
+  &__section {
+    margin: 32px 4px 4px;
+    font-size: 30px;
+    font-weight: 600;
+    color: #333;
+  }
+}
+
+/* 日历 */
+.cal {
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  &__title {
+    font-size: 30px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  &__nav {
+    width: 72px;
+    text-align: center;
+    font-size: 40px;
+    color: #2e7d32;
+  }
+
+  &__week {
+    display: flex;
+    margin-bottom: 12px;
+  }
+
+  &__week-label {
+    flex: 1;
+    text-align: center;
+    font-size: 22px;
+    color: #aaa;
+  }
+
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  &__cell {
+    width: 14.28%;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__day {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: #555;
+
+    &.is-checked {
+      background: #e8f5e9;
+      font-size: 32px;
+    }
+
+    &.is-today {
+      border: 2px solid #2e7d32;
+      color: #2e7d32;
+      font-weight: 600;
+    }
+  }
+
+  &__hint {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 21px;
+    color: #bbb;
+  }
+}
+
+/* 周报 */
+.wr {
+  &__loading {
+    display: block;
+    text-align: center;
+    padding: 40px 0;
+    font-size: 24px;
+    color: #bbb;
+  }
+
+  &__summary {
+    display: block;
+    font-size: 28px;
+    color: #333;
+    line-height: 1.7;
+  }
+
+  &__metrics {
+    display: flex;
+    margin-top: 28px;
+    padding: 24px 0;
+    border-top: 1px solid #f5f5f5;
+    border-bottom: 1px solid #f5f5f5;
+  }
+
+  &__metric {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__metric-num {
+    font-size: 38px;
+    font-weight: 600;
+    color: #2e7d32;
+
+    &.is-up {
+      color: #2e7d32;
+    }
+
+    &.is-down {
+      color: #ff7043;
+    }
+  }
+
+  &__metric-label {
+    margin-top: 8px;
+    font-size: 20px;
+    color: #999;
+  }
+
+  &__block {
+    margin-top: 28px;
+  }
+
+  &__block-title {
+    display: block;
+    font-size: 26px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 12px;
+  }
+
+  &__item {
+    display: block;
+    font-size: 25px;
+    color: #555;
+    line-height: 1.8;
+  }
+}

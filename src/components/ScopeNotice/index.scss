@@ -1,0 +1,6 @@
+.scope-notice { color: var(--ui-muted); margin: 16px 0; }
+.scope-notice__toggle { margin: 0; padding: 8px 0; min-height: 88px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 23px; line-height: 1.5; background: transparent; color: inherit; }
+.scope-notice__toggle::after { border: none; }
+.scope-notice__summary { flex: 1; min-width: 0; }
+.scope-notice__toggle:focus-visible { outline: 3px solid var(--ui-primary); }
+.scope-notice__detail { display: block; padding: 0 0 16px 44px; font-size: 24px; line-height: 1.7; }

@@ -1,0 +1,231 @@
+@import './feed.scss';
+
+.plaza {
+  padding-bottom: calc(150px + env(safe-area-inset-bottom));
+  min-height: 100vh;
+  box-sizing: border-box;
+  button::after { border: none; }
+  button:focus-visible { outline: 3px solid var(--sport-primary); outline-offset: -3px; }
+  button:active { opacity: .72; }
+  /* 内容区底色：暖灰红土色（v2：渐变只保留头部一处） */
+  background: #f6f5f2;
+
+  /* ========== 头部：随专题换肤的渐变背景 ========== */
+  &__header {
+    position: relative;
+    background: var(--ui-surface);
+    border-bottom: 1px solid var(--ui-line);
+    padding: 24px 32px;
+    overflow: hidden;
+  }
+
+  /* 签名元素：网球缝线弧（两条相交半圆弧线稿） */
+  &__header::before,
+  &__header::after {
+    content: none;
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border-top: 2px solid rgba(255, 255, 255, 0.08);
+    border-right: 2px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  &__header::before {
+    top: -50px;
+    right: -30px;
+    transform: rotate(40deg);
+  }
+
+  &__header::after {
+    top: -38px;
+    right: -48px;
+    transform: rotate(-50deg);
+  }
+
+  /* ---------- 第一行：胶囊切换 ---------- */
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__switch,
+  &__city {
+    display: flex;
+    align-items: center;
+    min-height: 88px;
+    padding: 8px 0;
+    margin: 0;
+    background: transparent;
+    gap: 8px;
+    color: var(--ui-ink);
+    line-height: 1.4;
+  }
+
+  &__switch-text,
+  &__city-text {
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ui-ink);
+    margin: 0 4px;
+  }
+
+  &__switch-text { font-size: 42px; font-weight: 600; letter-spacing: -1px; }
+
+  &__switch-arrow {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.8);
+    transition: transform 0.2s;
+
+    &.is-open {
+      transform: rotate(180deg);
+    }
+  }
+
+  /* ---------- 第二行：圆角胶囊 tab ---------- */
+  &__tabs {
+    margin-top: 12px;
+    position: relative;
+    z-index: 2;
+    white-space: nowrap;
+  }
+
+  &__tabs-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__tab {
+    position: relative;
+    flex: 1;
+    margin: 0;
+    padding: 22px 12px;
+    min-height: 96px;
+    box-sizing: border-box;
+    border-radius: 0;
+    background: transparent;
+    font-size: 30px;
+    line-height: 1.5;
+    color: var(--ui-muted);
+    transition: color .18s ease;
+
+    &.is-active {
+      color: var(--sport-primary);
+      font-weight: 600;
+      &::before { content: ''; position: absolute; bottom: 6px; left: 32%; right: 32%; height: 6px; background: var(--sport-accent); border-radius: 3px; }
+    }
+  }
+
+  /* ---------- 第三行：搜索框 ---------- */
+  &__search {
+    display: flex;
+    align-items: center;
+    margin-top: 16px;
+    height: 88px;
+    padding: 0 20px;
+    gap: 16px;
+    background: var(--ui-canvas);
+    border-radius: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__search-icon {
+    font-size: 24px;
+    margin-right: 12px;
+  }
+
+  &__search-input {
+    flex: 1;
+    min-width: 0;
+    height: 88px;
+    font-size: 26px;
+    color: var(--ui-ink);
+  }
+
+  /* ---------- 运动切换下拉面板 ---------- */
+  &__mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 250;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  &__panel {
+    background: var(--ui-surface);
+    padding: 12px 32px;
+    border-radius: 24px;
+    margin: 24px;
+    box-sizing: border-box;
+  }
+
+  &__panel-item {
+    display: flex;
+    align-items: center;
+    height: 108px;
+    gap: 20px;
+    border-bottom: 1px solid var(--ui-line);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &.is-active .plaza__panel-text {
+      color: var(--sport-primary);
+      font-weight: 600;
+    }
+  }
+
+  &__panel-icon {
+    font-size: 38px;
+    margin-right: 20px;
+  }
+
+  &__panel-text {
+    flex: 1;
+    font-size: 30px;
+    color: #333;
+  }
+
+  &__panel-check {
+    color: var(--sport-primary);
+    font-size: 30px;
+  }
+
+  /* ---------- 内容区 ---------- */
+  &__body {
+    min-height: 60vh;
+    padding: 4px 0;
+  }
+
+  /* ---------- 发帖浮动按钮 ---------- */
+  &__fab {
+    position: fixed;
+    right: 32px;
+    bottom: calc(150px + env(safe-area-inset-bottom));
+    z-index: 90;
+    min-width: 168px;
+    min-height: 92px;
+    padding: 16px 24px;
+    margin: 0;
+    border-radius: 20px;
+    box-sizing: border-box;
+    gap: 12px;
+    background: var(--sport-primary);
+    color: #fff;
+    font-size: 28px;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(20,83,45,.16);
+  }
+}

@@ -1,0 +1,109 @@
+.library {
+  padding: 24px 24px 140px;
+
+  &__header {
+    padding: 8px 4px 24px;
+  }
+
+  &__title {
+    font-size: 36px;
+    font-weight: 600;
+    color: #222;
+  }
+
+  &__subtitle {
+    margin-top: 10px;
+    font-size: 24px;
+    color: #999;
+  }
+
+  &__loading {
+    text-align: center;
+    padding: 80px 0;
+    font-size: 24px;
+    color: #bbb;
+  }
+
+  &__fab {
+    position: fixed;
+    right: 40px;
+    bottom: 80px;
+    z-index: 90;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: #2e7d32;
+    color: #fff;
+    font-size: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+  }
+}
+
+.folder-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.folder {
+  width: 48.5%;
+  margin-bottom: 24px;
+
+  &__cover {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    border-radius: 16px;
+    background: #e8f5e9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  &__cover--add {
+    background: #f9fdf9;
+    border: 2px dashed #c8e6c9;
+    color: #2e7d32;
+    font-size: 60px;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__placeholder {
+    font-size: 64px;
+    opacity: 0.6;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 20px;
+    color: #fff;
+    background: rgba(46, 125, 50, 0.85);
+    border-radius: 6px;
+    padding: 2px 12px;
+  }
+
+  &__name {
+    display: block;
+    margin-top: 16px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  &__count {
+    display: block;
+    margin-top: 6px;
+    font-size: 22px;
+    color: #aaa;
+  }
+}

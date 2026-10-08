@@ -1,0 +1,12 @@
+@import '../../styles/business.scss';
+.reminder-page { min-height: 100vh; background: #f6f5f2; padding-bottom: env(safe-area-inset-bottom); }
+.reminder-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.reminder-heading .biz-title { font-size: 40px; margin-bottom: 8px; }
+.reminder-heading .biz-note { margin-top: 0; }
+.reminder-card { margin-top: 24px; }
+.reminder-card .biz-row { margin-top: 8px; }
+.reminder-card .biz-row:last-child { border-top: 1px solid var(--ui-line); margin-top: 20px; justify-content: space-between; }
+.reminder-delete { color: var(--ui-danger); }
+.reminder-empty { padding: 64px 32px; border-radius: 24px; background: var(--ui-surface); text-align: center; }
+.reminder-empty .biz-title { margin-top: 28px; }
+.reminder-time { font-size: 48px; font-weight: 600; color: #14532d; font-variant-numeric: tabular-nums; }

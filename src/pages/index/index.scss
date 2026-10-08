@@ -1,0 +1,54 @@
+.home {
+  padding: 24px 32px calc(160px + env(safe-area-inset-bottom));
+  background: var(--ui-canvas);
+  min-height: 100vh;
+  box-sizing: border-box;
+  color: var(--ui-ink);
+
+  &__topline, &__wordmark, &__welcome, &__section-head, &__week-foot, &__next-top, &__next-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  &__wordmark { justify-content: flex-start; font-size: 32px; font-weight: 700; gap: 12px; }
+  &__welcome { margin: 32px 0; align-items: flex-start; }
+  &__welcome > view { min-width: 0; }
+  &__greeting { display: block; font-size: 44px; line-height: 1.4; font-weight: 600; letter-spacing: -1px; }
+  &__date { display: block; margin-top: 12px; font-size: 24px; color: var(--ui-muted); }
+  &__reminder { position: relative; border: 1px solid var(--ui-line); background: var(--ui-surface); }
+  &__dot { position: absolute; right: 22px; top: 18px; width: 10px; height: 10px; border-radius: 50%; background: var(--ui-primary); }
+  &__section-title { font-size: 30px; font-weight: 600; }
+  &__week-panel { background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: 24px; padding: 8px 24px 0; }
+  &__week { display: flex; justify-content: space-between; padding: 8px 0 12px; }
+  &__week.is-loading { opacity: .5; }
+  &__day { flex: 1; min-width: 0; text-align: center; }
+  &__day-label, &__day-note { display: block; font-size: 22px; color: var(--ui-muted); }
+  &__day-number { width: 64px; height: 64px; margin: 14px auto 8px; display: flex; align-items: center; justify-content: center; font-size: 28px; border-radius: 50%; border: 1px solid transparent; box-sizing: border-box; font-variant-numeric: tabular-nums; }
+  &__day.is-today &__day-number { border-color: var(--ui-primary); color: var(--ui-primary); }
+  &__day.is-checked &__day-number { background: var(--ui-primary); }
+  &__day.is-today &__day-note { color: var(--ui-primary); font-weight: 600; }
+  &__week-foot { border-top: 1px solid var(--ui-line); font-size: 22px; color: var(--ui-muted); flex-wrap: wrap; gap: 0; }
+  &__week-foot .ui-text-button { font-size: 24px; }
+  &__next { padding: 28px; margin-top: 24px; border-radius: 24px; background: var(--ui-primary); color: white; }
+  &__next-caption { font-size: 24px; color: #dbe8dd; }
+  &__next-title { display: block; font-size: 38px; line-height: 1.5; font-weight: 600; margin-top: 12px; }
+  &__next-detail { display: block; font-size: 24px; color: #dbe8dd; margin: 4px 0 24px; }
+  &__next-foot { border-top: 1px solid rgba(255,255,255,.16); padding-top: 20px; font-size: 22px; color: #dbe8dd; }
+  &__next-button { margin: 0; padding: 16px 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 8px; background: var(--ui-accent); color: var(--ui-ink); border-radius: 12px; min-height: 88px; box-sizing: border-box; font-size: 26px; font-weight: 600; line-height: 1.4; }
+  &__pending { margin: 12px 0 0; padding: 16px 20px; min-height: 88px; display: flex; align-items: center; gap: 14px; background: var(--ui-soft); font-size: 24px; color: var(--ui-primary); border-radius: 12px; line-height: 1.5; }
+  &__pending text { flex: 1; text-align: left; }
+  &__error { color: #a13d32; font-size: 24px; margin-top: 16px; background: #fff2ee; }
+
+  /* ========== 功能入口网格 ========== */
+  &__tools { display: flex; margin: 32px 0 28px; }
+  &__tool { flex: 1; margin: 0; padding: 12px 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 14px; font-size: 24px; color: var(--ui-ink); line-height: 1.4; }
+  &__tool-icon { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; background: var(--ui-soft); border-radius: 22px; }
+  &__learning { margin: 0; padding: 24px; display: flex; align-items: center; gap: 20px; text-align: left; background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: 20px; line-height: 1.5; }
+  &__learning-cover { width: 104px; height: 124px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--ui-soft); border-radius: 12px; }
+  &__learning-body { flex: 1; min-width: 0; }
+  &__learning-title { display: block; font-size: 28px; font-weight: 600; color: var(--ui-ink); }
+  &__learning-meta { display: block; margin-top: 8px; font-size: 24px; color: var(--ui-muted); line-height: 1.6; }
+  &__schedule { margin: 24px 0 0; padding: 20px 8px; display: flex; align-items: center; gap: 20px; background: transparent; text-align: left; line-height: 1.4; }
+  &__schedule > view { flex: 1; min-width: 0; }
+  &__schedule-title { display: block; font-size: 26px; font-weight: 500; color: var(--ui-ink); }
+  button::after { border: 0; }
+  button:active { opacity: .78; }
+  button:focus-visible { outline: 3px solid var(--ui-primary); outline-offset: 4px; }
+
+}

@@ -1,0 +1,150 @@
+.upload {
+  padding: 24px 24px 60px;
+
+  &__card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+
+  &__label {
+    font-size: 28px;
+    color: #333;
+    font-weight: 600;
+  }
+
+  &__label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__new {
+    font-size: 26px;
+    color: #2e7d32;
+  }
+
+  &__pickers {
+    display: flex;
+    margin-top: 24px;
+  }
+
+  &__picker {
+    flex: 1;
+    height: 200px;
+    margin-right: 20px;
+    border: 2px dashed #c8e6c9;
+    border-radius: 12px;
+    background: #f9fdf9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+
+  &__picker-icon {
+    font-size: 52px;
+    line-height: 1;
+  }
+
+  &__picker-text {
+    margin-top: 14px;
+    font-size: 26px;
+    color: #666;
+  }
+
+  &__preview {
+    margin-top: 24px;
+  }
+
+  &__preview-img {
+    width: 100%;
+    height: 400px;
+    border-radius: 12px;
+    background: #f0f0f0;
+  }
+
+  &__preview-video {
+    height: 240px;
+    border-radius: 12px;
+    background: #f0f4f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__preview-icon {
+    font-size: 60px;
+    line-height: 1;
+  }
+
+  &__preview-text {
+    margin-top: 14px;
+    font-size: 26px;
+    color: #666;
+  }
+
+  &__rechoose {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 26px;
+    color: #2e7d32;
+  }
+
+  &__folders {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  &__folder {
+    display: flex;
+    align-items: center;
+    padding: 16px 28px;
+    margin: 0 16px 16px 0;
+    background: #f5f6f7;
+    border-radius: 32px;
+    font-size: 26px;
+    color: #666;
+
+    &.is-active {
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-weight: 600;
+    }
+  }
+
+  &__folder-tag {
+    margin-left: 10px;
+    font-size: 20px;
+    color: #999;
+  }
+
+  &__percent {
+    display: block;
+    margin-top: 14px;
+    text-align: right;
+    font-size: 24px;
+    color: #999;
+  }
+
+  &__footer {
+    margin-top: 48px;
+    padding: 0 24px;
+  }
+
+  &__tip {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 22px;
+    color: #999;
+    line-height: 1.6;
+  }
+}

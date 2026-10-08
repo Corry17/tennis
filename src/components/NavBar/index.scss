@@ -1,0 +1,30 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  min-height: 96px;
+  background: var(--ui-canvas, #f6f5f2);
+  color: var(--ui-ink, #20382e);
+  padding: 0 16px;
+  border-bottom: 1px solid var(--ui-line, #dfe5df);
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar__side { width: 88px; flex-shrink: 0; }
+.navbar__back { width: 88px; height: 88px; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: transparent; }
+.navbar__back::after { border: 0; }
+.navbar__back:focus-visible { outline: 3px solid var(--ui-primary); }
+.navbar__back:active { background: var(--ui-soft); }
+
+.navbar__title {
+  font-size: 30px;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
